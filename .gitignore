@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Virtual environment
+idcgan_env/
+venv/
+env/
+ENV/
+
+# Large dataset files (instruct users to download separately)
+data/
+data_h/
+data_h.zip
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temp/scratch
+ppt_structure.txt
+results_slide10.txt
+*.zip
+
+# IDE
+.vscode/
+.idea/
+
+# Colab notebooks (redundant)
+colab_training.ipynb
+colab_training_rain100h.ipynb
+colab_training_rain100h_updated.ipynb

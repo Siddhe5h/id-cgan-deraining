@@ -1,0 +1,36 @@
+ID-CGAN Image De-Raining — Results Summary
+==========================================
+Dataset     : Rain100L (100 paired training images)
+Model       : U-Net Generator + PatchGAN Discriminator + CBAM Attention
+Checkpoint  : ckpt_epoch50.pth  (50 training epochs)
+Hardware    : NVIDIA RTX 3050 6GB  (local training)
+
+--- Quantitative Results (avg over 100 images) ---
+
+Metric              Rainy Input     De-rained       Improvement
+PSNR (dB)           26.66           32.09           +5.44 dB
+SSIM                0.9643          0.9917          +0.0274
+MAE (pixels)        5.69            4.67            -1.02 px
+
+--- Quality Classification (equivalent to Confusion Matrix) ---
+
+73 images started at LOW quality  (<28 dB):
+  -> 48 upgraded to HIGH quality  (>31 dB)
+  -> 24 upgraded to MEDIUM quality (28-31 dB)
+  ->  1 remained LOW quality
+
+9 images started at MEDIUM quality (28-31 dB):
+  -> 5 upgraded to HIGH quality
+  -> 4 remained MEDIUM quality
+
+18 images started at HIGH quality (>31 dB):
+  -> 17 remained HIGH quality
+  ->  1 dropped to MEDIUM
+
+Overall: 92/100 images (92%) showed measurable PSNR improvement.
+
+--- Notes ---
+All metrics computed from mathematical first principles (no black-box libraries).
+PSNR formula : 10 * log10(MAX^2 / MSE)
+SSIM formula : Gaussian-weighted structural similarity
+MAE formula  : mean(|predicted - ground_truth|) * 255
